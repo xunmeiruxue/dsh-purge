@@ -48,15 +48,15 @@ test("master off beats every preset allowance", () => {
   const config = { enabled: true, excludePresets: [] };
   for (const preset of ["standard", "minimal", "unrestricted", ""]) {
     assert.equal(injectionPolicy(config, ctxFor(preset)).allowed, true);
-    const off = injectionPolicy(config, ctxFor(preset), true);
+    const off = injectionPolicy(config, ctxFor(preset), "main", true);
     assert.equal(off.allowed, false);
     assert.equal(off.masterOff, true);
   }
   // 关着的时候，excludePresets 的"未知上下文"判定并不会把开关重新打开。
-  assert.equal(injectionPolicy({ enabled: true, excludePresets: ["roleplay"] }, {}, true).allowed, false);
+  assert.equal(injectionPolicy({ enabled: true, excludePresets: ["roleplay"] }, {}, "main", true).allowed, false);
 });
 
 test("config.enabled still wins when the switch is on", () => {
-  assert.equal(injectionPolicy({ enabled: false }, ctxFor("standard"), false).allowed, false);
-  assert.equal(injectionPolicy({ enabled: false }, ctxFor("standard"), true).allowed, false);
+  assert.equal(injectionPolicy({ enabled: false }, ctxFor("standard"), "main", false).allowed, false);
+  assert.equal(injectionPolicy({ enabled: false }, ctxFor("standard"), "main", true).allowed, false);
 });
